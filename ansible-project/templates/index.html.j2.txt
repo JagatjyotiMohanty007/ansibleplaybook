@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ansible Deployment</title>
+</head>
+<body>
+    <h1>Welcome to Ansible Automation</h1>
+    <p>Server: {{ inventory_hostname }}</p>
+</body>
+</html>

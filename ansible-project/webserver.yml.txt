@@ -1,0 +1,33 @@
+---
+- name: Configure Nginx Web Server
+  hosts: webservers
+  become: yes
+
+  vars_files:
+    - variables.yml
+
+  tasks:
+
+    - name: Install Nginx
+      package:
+        name: "{{ web_package }}"
+        state: present
+
+    - name: Start Nginx Service
+      service:
+        name: "{{ web_service }}"
+        state: started
+        enabled: yes
+
+    - name: Deploy Website
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+
+    - name: Open HTTP Port
+      firewalld:
+        service: http
+        permanent: true
+        state: enabled
+        immediate: yes
+      ignore_errors: yes
